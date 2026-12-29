@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMate | AI Student Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">🎓 CampusMate</h2>
+
+            <nav>
+                <a href="#dashboard" class="active">🏠 Dashboard</a>
+                <a href="#tasks">📋 My Tasks</a>
+                <a href="#study">📚 Study Planner</a>
+                <a href="#courses">📖 Courses</a>
+                <a href="#opportunities">🚀 Opportunities</a>
+                <a href="#assistant">🤖 AI Assistant</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Campus Companion</p>
+                <small>Powered by Agentic AI</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p>Your personal academic assistant</p>
+                </div>
+
+                <div class="profile">
+                    <span>👨‍🎓</span>
+                    <div>
+                        <strong>Student</strong>
+                        <small>CampusMate User</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+
+                <div class="welcome">
+                    <div>
+                        <h2>Welcome to CampusMate 👋</h2>
+                        <p>Plan your studies, manage tasks, and discover opportunities.</p>
+                    </div>
+                    <span class="welcome-icon">🎯</span>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                        <span>📋 Your assignments</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                        <span>✅ Your progress</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Courses</p>
+                        <h2 id="totalCourses">4</h2>
+                        <span>📚 Learning subjects</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Study Hours</p>
+                        <h2 id="studyHours">0</h2>
+                        <span>⏰ Planned hours</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Manage your academic activities</p>
+                    </div>
+                </div>
+
+                <div class="task-input">
+                    <input type="text" id="taskInput"
+                           placeholder="Enter assignment or task">
+
+                    <select id="taskPriority">
+                        <option value="Normal">Normal</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <button onclick="addTask()">+ Add Task</button>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+            </section>
+
+            <!-- Study Planner -->
+            <section id="study" class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>AI Study Planner</h2>
+                        <p>Create a study schedule based on your available time</p>
+                    </div>
+                </div>
+
+                <div class="planner-card">
+
+                    <label>Subjects to study</label>
+                    <input type="text" id="subjects"
+                           placeholder="AI, Java, Python, Software Engineering">
+
+                    <label>Available study hours per day</label>
+                    <input type="number" id="hours"
+                           min="1" max="16" value="3">
+
+                    <label>Number of days</label>
+                    <input type="number" id="days"
+                           min="1" max="30" value="5">
+
+                    <button onclick="generateStudyPlan()">
+                        ✨ Generate Study Plan
+                    </button>
+
+                    <div id="studyPlan" class="study-plan"></div>
+
+                </div>
+
+            </section>
+
+            <!-- Courses -->
+            <section id="courses" class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Courses</h2>
+                        <p>Organize your learning subjects</p>
+                    </div>
+                </div>
+
+                <div class="course-grid">
+
+                    <div class="course-card">
+                        <span>🤖</span>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Search, reasoning and intelligent agents</p>
+                    </div>
+
+                    <div class="course-card">
+                        <span>☕</span>
+                        <h3>Java Programming</h3>
+                        <p>OOP, strings, arrays and coding practice</p>
+                    </div>
+
+                    <div class="course-card">
+                        <span>🐍</span>
+                        <h3>Python Programming</h3>
+                        <p>Programming, data handling and problem solving</p>
+                    </div>
+
+                    <div class="course-card">
+                        <span>💻</span>
+                        <h3>Software Engineering</h3>
+                        <p>Software design, models and testing</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Opportunities -->
+            <section id="opportunities" class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Opportunities</h2>
+                        <p>Explore your next career opportunity</p>
+                    </div>
+                </div>
+
+                <div class="opportunity-grid">
+
+                    <div class="opportunity-card">
+                        <span>🚀</span>
+                        <h3>AI Hackathons</h3>
+                        <p>Find AI and machine learning hackathons.</p>
+                        <button onclick="searchOpportunity('AI hackathons')">
+                            Explore
+                        </button>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <span>💼</span>
+                        <h3>Internships</h3>
+                        <p>Discover internships for student developers.</p>
+                        <button onclick="searchOpportunity('AI internships for students')">
+                            Explore
+                        </button>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <span>🏆</span>
+                        <h3>Competitions</h3>
+                        <p>Find coding and project competitions.</p>
+                        <button onclick="searchOpportunity('student coding competitions')">
+                            Explore
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="opportunityResult"></div>
+
+            </section>
+
+            <!-- AI Assistant -->
+            <section id="assistant" class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>CampusMate AI Assistant</h2>
+                        <p>Ask questions and manage your student activities</p>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+
+                    <div id="chatMessages" class="chat-messages">
+
+                        <div class="message bot">
+                            Hello! 👋 I'm CampusMate.
+                            <br>
+                            I can help you plan your studies,
+                            manage tasks and explore opportunities.
+                        </div>
+
+                    </div>
+
+                    <div class="chat-input">
+
+                        <input type="text" id="chatInput"
+                               placeholder="Ask CampusMate something..."
+                               onkeydown="if(event.key==='Enter') sendMessage()">
+
+                        <button onclick="sendMessage()">Send ➤</button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                <p>CampusMate © 2026 | Open Agentic Web Student Assistant</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
